@@ -1,9 +1,9 @@
 This document describes procedures to upgrade Bandchain from GuanYu mainnet to a Laozi mainnet. We will proceed these steps together at following block and date
 
 ```env
-GUANYU_HALTED_BLOCK=7125663
+GUANYU_HALTED_BLOCK=7469733
 # UTC Timezone
-LAOZI_GENESIS_DATE=2021-06-30T17:00:00Z
+LAOZI_GENESIS_DATE=2021-07-13T17:00:00Z
 
 ```
 
@@ -11,9 +11,9 @@ LAOZI_GENESIS_DATE=2021-06-30T17:00:00Z
 
 ```bash!
 # GuanYu's halted block
-export HALTED_BLOCK=7125663
+export HALTED_BLOCK=7469733
 # Laozi's genesis date
-export GENESIS_DATE="2021-06-30T17:00:00Z"
+export GENESIS_DATE="2021-07-13T17:00:00Z"
 # validator's wallet name
 export WALLET_NAME=<YOUR_WALLET>
 # Laozi's new node name
