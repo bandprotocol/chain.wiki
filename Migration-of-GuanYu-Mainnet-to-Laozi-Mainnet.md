@@ -219,7 +219,7 @@ After started, log output can be viewed with `journalctl -u bandd.service -f`. I
 
 If all goes well, the node daemon should have been started syncing after pass agreed block time.
 
-**You may continue seting up Yoda up to step 2.1, then wait for genesis block to begin, then resume the procedure.**
+**Please wait for genesis block to begin, then resume the procedure.**
 
 ```
 ... INF starting ABCI with Tendermint
@@ -242,7 +242,7 @@ Keyring folder of Yoda should be renamed to `keyring-test`.
 mv $HOME/.yoda/keyring-test-band $HOME/.yoda/keyring-test
 ```
 
-### Step 2.2: Configure and Start Yoda
+### Step 2.2: Update chain-id config on yoda
 
 First let's config Yoda to use the new chain ID.
 
@@ -250,15 +250,31 @@ First let's config Yoda to use the new chain ID.
 yoda config chain-id $CHAIN_ID_LAOZI
 ```
 
-Then, start the Yoda.
+### Step 2.3: Update service file (Recommended to prevent oracle status down in some rare case)
 
-```bash=
-sudo systemctl start yoda
+**Noted**: Please wait for the chain to start mining the block first to do the following instructions.
+
+Add this line into the last line of `[Unit]` section in `bandd.service` that make `yoda` will be started when `bandd` starting a new process.
+```
+Requires=yoda.service
 ```
 
-type `journalctl -u yoda.service -f` to view Yoda log.
+And add this line at the last line of `[Unit]` section in `yoda.service` that make `yoda` stop when `bandd` stop.
+```
+PartOf=bandd.service
+```
 
-### Step 2.3: Send MsgActivate to reactivate yourself as an oracle provider
+After editing those files, then run these commands to restart the services.
+
+
+```bash=
+sudo systemctl daemon-reload
+sudo systemctl restart bandd
+```
+
+type `journalctl -u bandd.service -u yoda.service -f` to view both logs in the same console.
+
+### Step 2.4: Send MsgActivate to reactivate yourself as an oracle provider
 ```bash=
 bandd tx oracle activate \
     --from $WALLET_NAME \
