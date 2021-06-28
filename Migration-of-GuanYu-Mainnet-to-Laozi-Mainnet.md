@@ -130,7 +130,7 @@ source $HOME/.profile
 # Clone Laozi code from new repository and build bandd and yoda
 git clone https://github.com/bandprotocol/chain.git
 cd chain
-git checkout v2.0.1
+git checkout v2.0.3
 make install
 ```
 
