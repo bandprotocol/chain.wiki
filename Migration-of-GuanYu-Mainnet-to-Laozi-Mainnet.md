@@ -112,9 +112,9 @@ jq -S -c -M '' guanyu_mainnet_genesis.json | shasum -a 256
 
 We will announce a SHA256 hash to be compared with your hash, so, **Please compare them before further steps**.
 
-### Step 1.5: Install Laozi version of bandd (v2.0.1).
+### Step 1.5: Install Laozi version of bandd (v2.0.3).
 
-After genesis file of GuanYu is exported, new version of bandd **v2.0.1** will be used to begin initializing and run the new Laozi node. This can be done by executing the following commands.
+After genesis file of GuanYu is exported, new version of bandd **v2.0.3** will be used to begin initializing and run the new Laozi node. This can be done by executing the following commands.
 
 ```bash=
 # Remove old version of go (1.14)
@@ -142,8 +142,8 @@ bandd version --long
 
 # name: bandchain
 # server_name: bandd
-# version: 2.0.1
-# commit: 8cf6dc4d24129824f0cb3ed65a3443bed3be0d15
+# version: 2.0.3
+# commit: 0c07fe24fdb6b5183a6f79f2fbf2808f3afd53e8
 # build_tags: ledger
 # go: go version go1.15.13 linux/amd64
 ```
