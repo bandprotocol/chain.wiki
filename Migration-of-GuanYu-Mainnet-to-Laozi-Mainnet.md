@@ -254,17 +254,71 @@ yoda config chain-id $CHAIN_ID_LAOZI
 
 **Noted**: Please wait for the chain to start mining the block first to do the following instructions.
 
-Add this line into the last line of `[Unit]` section in `bandd.service` that make `yoda` will be started when `bandd` starting a new process.
+1. Add this line into the last line of `[Unit]` section in `bandd.service` that make `yoda` will be started when `bandd` starting a new process.
 ```
 Requires=yoda.service
 ```
 
-And add this line at the last line of `[Unit]` section in `yoda.service` that make `yoda` stop when `bandd` stop.
+**OR**
+
+Use this command to update `bandd.service`
+```bash=
+# Write bandd service file to /etc/systemd/system/bandd.service
+export USERNAME=$(whoami)
+sudo -E bash -c 'cat << EOF > /etc/systemd/system/bandd.service
+[Unit]
+Description=BandChain Node Daemon
+After=network-online.target
+Requires=yoda.service
+
+[Service]
+User=$USERNAME
+ExecStart=/home/$USERNAME/go/bin/bandd start
+Restart=always
+RestartSec=3
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
+EOF'
+```
+
+
+2. Add this line at the last line of `[Unit]` section in `yoda.service` that make `yoda` stop when `bandd` stop.
 ```
 PartOf=bandd.service
 ```
+and Add `ExecStartPre` on `[Service]` section waiting for `bandd` start syncing and can able to send data to `yoda`
+```
+ExecStartPre=/bin/sleep 10
+```
 
-After editing those files, then run these commands to restart the services.
+**OR**
+
+Use this command to update `yoda.service`
+```bash=
+# Write yoda service to /etc/systemd/system/yoda.service
+export USERNAME=$(whoami)
+sudo -E bash -c 'cat << EOF > /etc/systemd/system/yoda.service
+[Unit]
+Description=Yoda Daemon
+After=network-online.target
+PartOf=bandd.service
+
+[Service]
+User=$USERNAME
+ExecStart=/home/$USERNAME/go/bin/yoda run
+Restart=always
+RestartSec=3
+LimitNOFILE=4096
+ExecStartPre=/bin/sleep 10
+
+[Install]
+WantedBy=multi-user.target
+EOF'
+```
+
+3. After editing those files, then run these commands to restart the services.
 
 
 ```bash=
