@@ -250,7 +250,7 @@ First let's config Yoda to use the new chain ID.
 yoda config chain-id $CHAIN_ID_LAOZI
 ```
 
-### Step 2.3: Update Yoda Executor
+### Step 2.3: Update Yoda Executor (v2.0.1)
 
 Currently the latest version for Executor is **v2.0.1**. Follow the instructions on following pages (select either one of these methods) to deploy a new version:
 
