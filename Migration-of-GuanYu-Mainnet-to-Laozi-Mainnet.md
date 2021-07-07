@@ -250,7 +250,20 @@ First let's config Yoda to use the new chain ID.
 yoda config chain-id $CHAIN_ID_LAOZI
 ```
 
-### Step 2.3: Update service file (Recommended to prevent oracle status down in some rare case)
+### Step 2.3: Update Yoda Executor
+
+Currently the latest version for Executor is **v2.0.1**. Follow the instructions on following pages (select either one of these methods) to deploy a new version:
+
+- [AWS Lambda Function](https://github.com/bandprotocol/bandchain/wiki/AWS-lambda-executor-setup)
+- [Google Cloud Function](https://github.com/bandprotocol/bandchain/wiki/Google-Cloud-Function-executor-setup)
+
+After that config Executor endpoint in Yoda as follows
+```bash=
+export EXECUTOR_URL=<YOUR_EXECUTOR_URL>
+yoda config executor "rest:${EXECUTOR_URL}?timeout=10s"
+```
+
+### Step 2.4: Update service file (Recommended to prevent oracle status down in some rare case)
 
 **Noted**: Please wait for the chain to start mining the block first to do the following instructions.
 
