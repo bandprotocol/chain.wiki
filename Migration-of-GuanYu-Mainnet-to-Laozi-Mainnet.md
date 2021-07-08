@@ -252,10 +252,10 @@ yoda config chain-id $CHAIN_ID_LAOZI
 
 ### Step 2.3: Update Yoda Executor (v2.0.1)
 
-Currently the latest version for Executor is **v2.0.1**. Follow the instructions on following pages (select either one of these methods) to deploy a new version:
+Currently, the latest version for Executor is **v2.0.1**. Follow the instructions on following pages (select either one of these methods) to update to a new version:
 
-- [AWS Lambda Function](https://github.com/bandprotocol/bandchain/wiki/AWS-lambda-executor-setup)
-- [Google Cloud Function](https://github.com/bandprotocol/bandchain/wiki/Google-Cloud-Function-executor-setup)
+- [AWS Lambda Function](https://github.com/bandprotocol/data-source-runtime/wiki/Update-Yoda-Executor-on-AWS-Lambda)
+- [Google Cloud Function](https://github.com/bandprotocol/data-source-runtime/wiki/Update-Yoda-Executor-on-Google-Cloud-Function)
 
 After that config Executor endpoint in Yoda as follows
 ```bash=
