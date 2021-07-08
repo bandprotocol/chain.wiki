@@ -105,8 +105,7 @@ In order to preserve consistency of generating hash, all fields in JSON content 
 
 ```bash=
 sudo apt-get update
-sudo apt-get install build-essential
-sudo apt-get install -y jq
+sudo apt-get install -y build-essential jq
 jq -S -c -M '' guanyu_mainnet_genesis.json | shasum -a 256
 # This will be agreed on upgrade day.
 ```
