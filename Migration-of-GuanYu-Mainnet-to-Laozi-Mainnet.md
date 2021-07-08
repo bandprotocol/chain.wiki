@@ -341,7 +341,7 @@ sudo systemctl restart bandd
 
 type `journalctl -u bandd.service -u yoda.service -f` to view both logs in the same console.
 
-### Step 2.4: Send MsgActivate to reactivate yourself as an oracle provider
+### Step 2.5: Send MsgActivate to reactivate yourself as an oracle provider
 ```bash=
 bandd tx oracle activate \
     --from $WALLET_NAME \
