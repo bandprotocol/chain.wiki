@@ -257,12 +257,6 @@ Currently, the latest version for Executor is **v2.0.1**. Follow the instruction
 - [AWS Lambda Function](https://github.com/bandprotocol/data-source-runtime/wiki/Update-Yoda-Executor-on-AWS-Lambda)
 - [Google Cloud Function](https://github.com/bandprotocol/data-source-runtime/wiki/Update-Yoda-Executor-on-Google-Cloud-Function)
 
-After that config Executor endpoint in Yoda as follows
-```bash=
-export EXECUTOR_URL=<YOUR_EXECUTOR_URL>
-yoda config executor "rest:${EXECUTOR_URL}?timeout=10s"
-```
-
 ### Step 2.4: Update service file (Recommended to prevent oracle status down in some rare case)
 
 **Noted**: Please wait for the chain to start mining the block first to do the following instructions.
