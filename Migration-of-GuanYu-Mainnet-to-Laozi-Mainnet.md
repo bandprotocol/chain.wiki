@@ -214,7 +214,7 @@ After started, log output can be viewed with `journalctl -u bandd.service -f`. I
 
 ```
 ... INF Starting Node service impl=Node
-... INF Genesis time is in the future. Sleeping until then... genTime=2021-04-23T11:00:00Z
+... INF Genesis time is in the future. Sleeping until then... genTime=2021-07-13T17:00:00Z
 ```
 
 If all goes well, the node daemon should have been started syncing after pass the agreed block time.
