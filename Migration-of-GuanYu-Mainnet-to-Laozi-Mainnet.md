@@ -80,7 +80,7 @@ If there are wallets on validator nodes (keys in keyring type `os`), it should b
 bandcli keys export $WALLET_NAME
 ```
 
-After run the command, it will ask to input password to encrypt the private key. Then, private key will be displayed on terminal, similar to the example below.
+After running the command, it will ask to input password to encrypt the private key. Then, private key will be displayed on terminal, similar to the example below.
 
 ```bash
 # 
@@ -99,7 +99,7 @@ vim $HOME/${WALLET_NAME}_privkey.txt
 
 ### Step 1.4: Verify integrity of genesis file.
 
-Expected hash of the genesis file will be announced on Band Protocol's [discord channel](https://100x.band/discord) under `#validators` channel).
+Expected hash of the genesis file will be announced on Band Protocol's [discord server](https://100x.band/discord) under `#validators` channel).
 
 In order to preserve consistency of generating hash, all fields in JSON content should be sorted. This can be done by using `jq` command. Then, pipe the output to `shasum` to produce hash.
 
@@ -114,7 +114,7 @@ We will announce a SHA256 hash to be compared with your hash, so, **Please compa
 
 ### Step 1.5: Install Laozi version of bandd (v2.0.3).
 
-After genesis file of GuanYu is exported, new version of bandd **v2.0.3** will be used to begin initializing and run the new Laozi node. This can be done by executing the following commands.
+After the genesis file of GuanYu is exported, a new version of bandd **v2.0.3** will be used to begin initializing and run the new Laozi node. This can be done by executing the following commands.
 
 ```bash=
 # Remove old version of go (1.14)
@@ -127,7 +127,7 @@ sudo tar -C /usr/local -xzf go1.15.13.linux-amd64.tar.gz
 echo "export PATH=\$PATH:/usr/local/go/bin:$HOME/go/bin" >> $HOME/.profile
 source $HOME/.profile
 
-# Clone Laozi code from new repository and build bandd and yoda
+# Clone Laozi code from the new repository and build bandd and yoda
 git clone https://github.com/bandprotocol/chain.git
 cd chain
 git checkout v2.0.3
@@ -161,7 +161,7 @@ bandd migrate guanyu_mainnet_genesis.json --chain-id=$CHAIN_ID_LAOZI --genesis-t
 
 # Check integrity
 jq -S -c -M '' laozi_mainnet_genesis.json | shasum -a 256
-# # This will agreed on upgrade day.
+# # This will be agreed on upgrade day.
 ```
 
 We will announce a SHA256 hash to be compared with your hash, so, **Please compare them before further steps**.
@@ -179,7 +179,7 @@ cp -r $HOME/.bandd/files $HOME/.band
 mv laozi_mainnet_genesis.json $HOME/.band/config/genesis.json
 ```
 
-Import the exported key that we saved in a file. When importing the key, it will ask for password to decrypt the key.
+Import the exported key that we saved in a file. When importing the key, it will ask for a password to decrypt the key.
 
 ```bash=
 # Only import if you have exported key
@@ -210,14 +210,14 @@ sed -E -i \
 sudo systemctl start bandd
 ```
 
-After started, log output can be viewed with `journalctl -u bandd.service -f`. If genesis time is future, the node will wait until reach the genesis time to start the first block. Log should be displayed similar to following log
+After started, log output can be viewed with `journalctl -u bandd.service -f`. If genesis time is future, the node will wait until reach the genesis time to start the first block. Log should be displayed similar to the following log
 
 ```
 ... INF Starting Node service impl=Node
 ... INF Genesis time is in the future. Sleeping until then... genTime=2021-04-23T11:00:00Z
 ```
 
-If all goes well, the node daemon should have been started syncing after pass agreed block time.
+If all goes well, the node daemon should have been started syncing after pass the agreed block time.
 
 **Please wait for genesis block to begin, then resume the procedure.**
 
@@ -235,7 +235,7 @@ If all goes well, the node daemon should have been started syncing after pass ag
 
 ### Step 2.1: Migrate Yoda's keyring
 
-Keyring folder of Yoda should be renamed to `keyring-test`.
+The keyring folder of Yoda should be renamed to `keyring-test`.
 
 ```bash=
 # PLEASE MAKE SURE THAT NO TRALING SLASH IN BOTH PATHS
@@ -252,12 +252,12 @@ yoda config chain-id $CHAIN_ID_LAOZI
 
 ### Step 2.3: Update Yoda Executor (v2.0.1)
 
-Currently, the latest version for Executor is **v2.0.1**. Follow the instructions on following pages (select either one of these methods) to update to a new version:
+Currently, the latest version for Executor is **v2.0.1**. Follow the instructions on the following pages (select either one of these methods) to update to a new version:
 
 - [AWS Lambda Function](https://github.com/bandprotocol/data-source-runtime/wiki/Update-Yoda-Executor-on-AWS-Lambda)
 - [Google Cloud Function](https://github.com/bandprotocol/data-source-runtime/wiki/Update-Yoda-Executor-on-Google-Cloud-Function)
 
-### Step 2.4: Update service file (Recommended to prevent oracle status down in some rare case)
+### Step 2.4: Update service file (Recommended to prevent oracle status down in some rare cases)
 
 **Noted**: Please wait for the chain to start mining the block first to do the following instructions.
 
@@ -291,7 +291,7 @@ EOF'
 ```
 
 
-2. Add this line at the last line of `[Unit]` section in `yoda.service` that make `yoda` stop when `bandd` stop.
+2. Add this line at the last line of `[Unit]` section in `yoda.service` that makes `yoda` stop when `bandd` stops.
 ```
 PartOf=bandd.service
 ```
@@ -344,11 +344,11 @@ bandd tx oracle activate \
 
 Now, block explorer can be accessed [here](https://cosmoscan.io) to check your validator status.
 
-And that is all about upgrading Bandchain node to the new era. Happy staking :).
+And that is all about upgrading BandChain node to the new era. Happy staking :).
 
 ## Appendix A: Recovery Procedures
 
-In case we need to rollback to GuanYu mainnet, please follow these steps.
+In case we need to roll back to GuanYu mainnet, please follow these steps.
 
 
 ### Step 1: Stop current node by running the command below
