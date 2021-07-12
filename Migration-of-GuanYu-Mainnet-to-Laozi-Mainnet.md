@@ -1,4 +1,4 @@
-This document describes procedures to upgrade Bandchain from GuanYu mainnet to a Laozi mainnet. We will proceed these steps together at following block and date
+This document describes a procedure to upgrade Bandchain from GuanYu mainnet to a Laozi mainnet. We will proceed these steps together at following block and date
 
 ```env
 GUANYU_HALTED_BLOCK=7486289
