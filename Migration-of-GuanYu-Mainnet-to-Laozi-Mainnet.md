@@ -366,6 +366,7 @@ rm -r $HOME/go/bin
 sudo rm -r /usr/local/go
 
 # Install go
+wget https://golang.org/dl/go1.14.15.linux-amd64.tar.gz
 sudo tar -C /usr/local -xzf go1.14.15.linux-amd64.tar.gz
 
 echo "export PATH=\$PATH:/usr/local/go/bin:$HOME/go/bin" >> $HOME/.profile
