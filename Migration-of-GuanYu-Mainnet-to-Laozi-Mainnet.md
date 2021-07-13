@@ -13,7 +13,7 @@ LAOZI_GENESIS_DATE=2021-07-13T17:02:01.497670023Z
 # GuanYu's halted block
 export HALTED_BLOCK=7486289
 # Laozi's genesis date
-export GENESIS_DATE=<TBD>
+export GENESIS_DATE=2021-07-13T17:02:01.497670023Z
 # validator's wallet name
 export WALLET_NAME=<YOUR_WALLET>
 # Laozi's new node name
