@@ -66,7 +66,8 @@ bandd version --long
 ### Step 1.3: Export genesis file & wallet
 
 The following information will be included in the genesis file. This might takes a long time (around 2 hours).
-**WARNING** You might want to use [tmux](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/), since this process is long and your ssh connection may be disconnected in the middle.
+
+**WARNING:** You might want to use [tmux](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/), since this process is long and your ssh connection may be disconnected in the middle.
 
 ```bash=
 cd $HOME
