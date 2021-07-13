@@ -39,7 +39,7 @@ sudo systemctl stop yoda.service
 
 ### Step 1.2: Upgrade GuanYu node to the latest version
 
-Since there is latest patch that improve method of exporting genesis file, latest version of GuanYu Bandchain is required.
+Since there is latest patch that improve method of exporting genesis file, the latest version of GuanYu Bandchain is required.
 
 ```bash=
 cd bandchain/chain
@@ -65,14 +65,15 @@ bandd version --long
 
 ### Step 1.3: Export genesis file & wallet
 
-The following information will be included in the genesis file. This might takes long time (around 2 hours).
+The following information will be included in the genesis file. This might takes a long time (around 2 hours).
+**WARNING** You might want to use [tmux](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/), since this process is long and your ssh connection may be disconnected in the middle.
 
 ```bash=
 cd $HOME
 bandd export --for-zero-height --height $HALTED_BLOCK > guanyu_mainnet_genesis.json
 ```
 
-If there are wallets on validator nodes (keys in keyring type `os`), it should be exported by using following command.
+If there are wallets on validator nodes (keys in keyring type `os`), they should be exported by the following command.
 
 **Note that if Ledger hardware wallet is used to store keys, following exporting keys steps may be skipped.**
 
@@ -80,7 +81,7 @@ If there are wallets on validator nodes (keys in keyring type `os`), it should b
 bandcli keys export $WALLET_NAME
 ```
 
-After running the command, it will ask to input password to encrypt the private key. Then, private key will be displayed on terminal, similar to the example below.
+After running the command, it will ask to input the password to encrypt the private key. Then, a private key will be displayed on terminal, similar to the example below.
 
 ```bash
 # 
@@ -91,7 +92,7 @@ After running the command, it will ask to input password to encrypt the private 
 # 
 ```
 
-Copy the result similar to above and save to a file temporarily.
+Copy the result similar to the above and save it to a file temporarily.
 
 ```bash=
 vim $HOME/${WALLET_NAME}_privkey.txt
@@ -99,9 +100,9 @@ vim $HOME/${WALLET_NAME}_privkey.txt
 
 ### Step 1.4: Verify integrity of genesis file.
 
-Expected hash of the genesis file will be announced on Band Protocol's [discord server](https://100x.band/discord) under `#validators` channel).
+The expected hash of the genesis file will be announced on Band Protocol's [discord server](https://100x.band/discord) under `#validators` channel).
 
-In order to preserve consistency of generating hash, all fields in JSON content should be sorted. This can be done by using `jq` command. Then, pipe the output to `shasum` to produce hash.
+In order to preserve the consistency of generating the hash, all fields in JSON content should be sorted. This can be done by using `jq` command. Then, pipe the output to `shasum` to produce hash.
 
 ```bash=
 sudo apt-get update
