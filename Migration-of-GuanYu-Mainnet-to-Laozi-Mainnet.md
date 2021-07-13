@@ -41,7 +41,7 @@ sudo systemctl stop yoda.service
 Since there is latest patch that improve method of exporting genesis file, the latest version of GuanYu Bandchain is required.
 
 ```bash=
-cd bandchain/chain
+cd $HOME/bandchain/chain
 git checkout master
 git pull
 git checkout v1.3.0
