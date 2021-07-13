@@ -3,7 +3,7 @@ This document describes a procedure to upgrade Bandchain from GuanYu mainnet to 
 ```env
 HALTED_BLOCK=7486289
 # UTC Timezone
-LAOZI_GENESIS_DATE=<TBD 6 hours after the last block of Guanyu mainnet> 
+LAOZI_GENESIS_DATE=2021-07-13T17:02:01.497670023Z
 
 ```
 
