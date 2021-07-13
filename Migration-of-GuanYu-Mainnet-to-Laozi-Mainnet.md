@@ -108,7 +108,7 @@ In order to preserve the consistency of generating the hash, all fields in JSON 
 sudo apt-get update
 sudo apt-get install -y build-essential jq
 jq -S -c -M '' guanyu_mainnet_genesis.json | shasum -a 256
-# This will be agreed on upgrade day.
+# 0ca968f0e1dedc8035e6d798fea14e1a018cb61290685d470b02b4f0681fbcb4  -
 ```
 
 We will announce a SHA256 hash to be compared with your hash, so, **Please compare them before further steps**.
@@ -162,7 +162,7 @@ bandd migrate guanyu_mainnet_genesis.json --chain-id=$CHAIN_ID_LAOZI --genesis-t
 
 # Check integrity
 jq -S -c -M '' laozi_mainnet_genesis.json | shasum -a 256
-# # This will be agreed on upgrade day.
+# 575c100b927f8647821a8ab4532354338ae6f1f4053fbd2fe58bf7cb53ebf6ad -
 ```
 
 We will announce a SHA256 hash to be compared with your hash, so, **Please compare them before further steps**.
