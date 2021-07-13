@@ -1,7 +1,7 @@
 This document describes a procedure to upgrade Bandchain from GuanYu mainnet to Laozi mainnet. We will proceed these steps together at following block and date
 
 ```env
-GUANYU_HALTED_BLOCK=7486289
+HALTED_BLOCK=7486289
 # UTC Timezone
 LAOZI_GENESIS_DATE=<TBD 6 hours after the last block of Guanyu mainnet> 
 
