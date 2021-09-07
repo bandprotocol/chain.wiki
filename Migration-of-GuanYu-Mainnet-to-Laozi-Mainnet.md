@@ -1,30 +1,31 @@
-This document describes a procedure to upgrade Bandchain from GuanYu mainnet to Laozi mainnet. We will proceed these steps together at following block and date
+# Migration of GuanYu Mainnet to Laozi Mainnet
 
-```env
-HALTED_BLOCK=7486289
-# UTC Timezone
-LAOZI_GENESIS_DATE=2021-07-13T17:02:01.497670023Z
+**IMPORTANCE:** Please make sure your node meet the requirement of RAM **16GB**
 
+This document describes a procedure to upgrade Bandchain from GuanYu to Laozi. We will proceed these steps together at the following time and date
+
+
+- Halt time is Thursday, September 23, 2021 9:00:00 AM UTC
+
+
+**NOTE**: Before the migration date, please add `--halt-time` flag in your `bandd` service and restart the service, so that at the specified time, `bandd` will stop automatically.
+```bash
+bandd start --halt-time 1632387600
 ```
 
 ## Step 0: Setup Environment
 
 ```bash!
-# GuanYu's halted block
-export HALTED_BLOCK=7486289
+# GuanYu's halted block will be announced when network reach the halt block
+export HALTED_BLOCK=<TBD>
 # Laozi's genesis date
-export GENESIS_DATE=2021-07-13T17:02:01.497670023Z
-# validator's wallet name
+export GENESIS_DATE=2021-09-23T12:00:00Z
+# validator's wallet name for export key and activate oracle
 export WALLET_NAME=<YOUR_WALLET>
-# Laozi's new node name
+# Laozi's new node name for showing on the network
 export MONIKER=<YOUR_MONIKER>
-
 # CHAIN ID
-export CHAIN_ID_LAOZI=band-laozi-mainnet
-export CHAIN_ID_GUANYU=band-guanyu-mainnet
-
-export PERSISTENT_PEERS_LAOZI="a370cf1b0b935eaec81921d5cf5e7101c9a36b91@34.87.127.167:26656,21d76f35eca69dbc9f956b6f753cbe150b057b9f@35.199.51.105:26656,b1fd0195122e493c9f8087b5070b7a1aca2b83bc@35.240.206.85:26656,23003f861d23fdc3b7203842f629792083d68721@34.64.113.1:26656,abe92d2525cd32bdc071045bea899b662e444c2d@34.79.225.196:26656,51bf6ec21a77008793743759834d2f413ec34aeb@34.139.33.210:26656,002a452b3d083e82908dd31ba8a5c3539cf33467@13.212.102.24:26656,375081e5e29f96d1832c10c83761d5fb99895500@44.192.24.195:26656,fea21c257d791b65f71bfbf42a37a0029fcf5ccf@204.236.187.233:26656,3e3511d53247c32036985b56d4af3b621e1d3740@13.52.105.253:26656,4313599f068d321957800af0851412a55bb92f73@3.37.82.201:26656,227a2a070a90e5e5ea396dc19bb81bccd2e71715@204.236.165.140:26656,82a496102730f15523db2963b94edefe5dfbacec@54.251.218.99:26656,96123b3440f99394f4fbe91eccc5fde455e41476@121.78.247.251:41656,d047cfabdfd5e244af530d6d2101d07c45ff7424@165.22.167.234:41656,48f26a2c8d238b01124d49818c3bddba826c4356@136.243.5.247:58856,2f62588be3cf41a019289097c2068c4e65aa5e37@95.217.213.135:26656,c1b93580023f12891683431e25fb05d6e4372bef@188.34.207.243:26656,1a4af7cbd3db94a3881dc35cfa261ec2ac788f8f@91.246.64.247:26656,58ce8a2bd441057c0b18d0812f692b2d8af55af7@168.119.61.205:26656,49ceacef5d64acfa342f3457dbc7808dc33390cd@51.222.80.128:26656,7b6c00012f2411cbfc6f6ecde728d630325edd55@136.243.5.13:26656"
-export PERSISTENT_PEERS_GUANYU="924a8094846222e14c7b86bfb42c0ddfd93cc6d1@gyms1.bandchain.org:26656,4c0b2cadc5ec7de90379b4a8fb7e19c252c7e565@gyms2.bandchain.org:26656"
+export CHAIN_ID_LAOZI=laozi-mainnet
 ```
 
 ## Step 1: Migrate Validator Node
@@ -64,38 +65,13 @@ bandd version --long
 
 ### Step 1.3: Export genesis file & wallet
 
-The following information will be included in the genesis file. This might takes a long time (around 2 hours).
+The following information will be included in the genesis file. This might takes a long time (around 2 hours based on IOPS of disk).
 
 **WARNING:** You might want to use [tmux](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/), since this process is long and your ssh connection may be disconnected in the middle.
 
 ```bash=
 cd $HOME
 bandd export --for-zero-height --height $HALTED_BLOCK > guanyu_mainnet_genesis.json
-```
-
-If there are wallets on validator nodes (keys in keyring type `os`), they should be exported by the following command.
-
-**Note that if Ledger hardware wallet is used to store keys, following exporting keys steps may be skipped.**
-
-```bash=
-bandcli keys export $WALLET_NAME
-```
-
-After running the command, it will ask to input the password to encrypt the private key. Then, a private key will be displayed on terminal, similar to the example below.
-
-```bash
-# 
-# -----BEGIN TENDERMINT PRIVATE KEY-----
-
-# ...
-# -----END TENDERMINT PRIVATE KEY-----
-# 
-```
-
-Copy the result similar to the above and save it to a file temporarily.
-
-```bash=
-vim $HOME/${WALLET_NAME}_privkey.txt
 ```
 
 ### Step 1.4: Verify integrity of genesis file.
@@ -108,30 +84,50 @@ In order to preserve the consistency of generating the hash, all fields in JSON 
 sudo apt-get update
 sudo apt-get install -y build-essential jq
 jq -S -c -M '' guanyu_mainnet_genesis.json | shasum -a 256
-# 0ca968f0e1dedc8035e6d798fea14e1a018cb61290685d470b02b4f0681fbcb4  -
+# <TODO>  -
 ```
 
 We will announce a SHA256 hash to be compared with your hash, so, **Please compare them before further steps**.
 
-### Step 1.5: Install Laozi version of bandd (v2.0.3).
+### Step 1.5: Export wallet (Can skip if using ledger hardware wallet)
 
-After the genesis file of GuanYu is exported, a new version of bandd **v2.0.3** will be used to begin initializing and run the new Laozi node. This can be done by executing the following commands.
+If there are wallets on validator nodes (keys in keyring type `os`), they should be exported by the following command.
+
+
+```bash=
+bandcli keys export $WALLET_NAME
+```
+
+After running the command, it will ask to input the password to encrypt the private key. Then, a private key will be displayed on terminal, similar to the example below.
+
+```bash
+# 
+# -----BEGIN TENDERMINT PRIVATE KEY-----
+#
+# ...
+# -----END TENDERMINT PRIVATE KEY-----
+# 
+```
+
+### Step 1.6: Install Laozi version of bandd (v2.3.0).
+
+After the genesis file of GuanYu is exported, a new version of bandd **v2.3.0** will be used to begin initializing and run the new Laozi node. This can be done by executing the following commands.
 
 ```bash=
 # Remove old version of go (1.14)
 rm -r $HOME/go/bin
 sudo rm -r /usr/local/go
 
-# Install new version of go (1.15)
-wget https://dl.google.com/go/go1.15.13.linux-amd64.tar.gz
-sudo tar -C /usr/local -xzf go1.15.13.linux-amd64.tar.gz
+# Install new version of go (1.16)
+wget https://dl.google.com/go/go1.16.7.linux-amd64.tar.gz
+sudo tar -C /usr/local -xzf go1.16.7.linux-amd64.tar.gz
 echo "export PATH=\$PATH:/usr/local/go/bin:$HOME/go/bin" >> $HOME/.profile
 source $HOME/.profile
 
 # Clone Laozi code from the new repository and build bandd and yoda
 git clone https://github.com/bandprotocol/chain.git
 cd chain
-git checkout v2.0.3
+git checkout v2.3.0
 make install
 ```
 
@@ -143,15 +139,15 @@ bandd version --long
 
 # name: bandchain
 # server_name: bandd
-# version: 2.0.3
-# commit: 0c07fe24fdb6b5183a6f79f2fbf2808f3afd53e8
+# version: 2.3.0
+# commit: 4fe19638b33043eed4dec9861cda40962fb5b2a7
 # build_tags: ledger
-# go: go version go1.15.13 linux/amd64
+# go: go version go1.16.7 linux/amd64
 ```
 
-### Step 1.6: Migrate the exported genesis file to be compatible with Laozi Bandchain
+### Step 1.7: Migrate the exported genesis file to be compatible with Laozi Bandchain
 
-Since GuanYu Bandchain uses Cosmos SDK v0.39 while Laozi Bandchain uses Cosmos SDK v0.42, Migrating the genesis file is required for compatibility.
+Since GuanYu Bandchain uses Cosmos SDK v0.39 while Laozi Bandchain uses Cosmos SDK v0.44, Migrating the genesis file is required for compatibility.
 
 After migrated the genesis file, please make sure that SHA256 hash of the file is valid.
 
@@ -162,12 +158,12 @@ bandd migrate guanyu_mainnet_genesis.json --chain-id=$CHAIN_ID_LAOZI --genesis-t
 
 # Check integrity
 jq -S -c -M '' laozi_mainnet_genesis.json | shasum -a 256
-# 575c100b927f8647821a8ab4532354338ae6f1f4053fbd2fe58bf7cb53ebf6ad -
+# <TODO> -
 ```
 
 We will announce a SHA256 hash to be compared with your hash, so, **Please compare them before further steps**.
 
-### Step 1.7: Initialize Laozi Bandchain node
+### Step 1.8: Initialize Laozi Bandchain node
 
 Initialize Laozi BandChain node and copy configuration files from GuanYu folder `.bandd` to Laozi folder `.band`.
 
@@ -180,7 +176,15 @@ cp -r $HOME/.bandd/files $HOME/.band
 mv laozi_mainnet_genesis.json $HOME/.band/config/genesis.json
 ```
 
-Import the exported key that we saved in a file. When importing the key, it will ask for a password to decrypt the key.
+### Step 1.9: Update seeds or persistence peers of your node to the new network.
+
+This can be done by editing `seeds` or `persistent_peers`  property in `$HOME/.band/config/config.toml`.
+
+We will share a list of seeds and persistence peers on the #validators discord channel in migration day.
+
+### Step 1.10: Import wallet key from exported GuanYu key (From step 1.5)
+
+Import the exported key that we saved in a file from step 1.5. When importing the key, it will ask for a password to decrypt the key.
 
 ```bash=
 # Only import if you have exported key
@@ -195,17 +199,15 @@ rm $HOME/${WALLET_NAME}_privkey.txt
 
 After imported the key. Make sure that the key has been imported successfully by running the command `bandd keys list`.
 
-### Step 1.8: Update persistence peers of your node to BandChain peers.
+**Note**: If those above commands didn't work, you can recover your wallet key by  using your **mnemonic phrase** instead.
 
-This can be done by editing `persistent_peers` property in `$HOME/.band/config/config.toml`.
-
-```bash=
-sed -E -i \
-  "s/persistent_peers = \".*\"/persistent_peers = \"$PERSISTENT_PEERS_LAOZI\"/" \
-  $HOME/.band/config/config.toml
+```
+bandd keys add ${WALLET_NAME} --recover
 ```
 
-### Step 1.9: Finally, start Laozi Bandchain
+### Step 1.11: Finally, start Laozi Bandchain
+
+**Note**: Don't forget to remove `halt-time` flag from your `bandd.service` file and then start `bandd` service by this command.
 
 ```bash=
 sudo systemctl start bandd
@@ -215,7 +217,7 @@ After started, log output can be viewed with `journalctl -u bandd.service -f`. I
 
 ```
 ... INF Starting Node service impl=Node
-... INF Genesis time is in the future. Sleeping until then... genTime=2021-07-13T17:00:00Z
+... INF Genesis time is in the future. Sleeping until then... genTime=2021-09-23T12:00:00Z
 ```
 
 If all goes well, the node daemon should have been started syncing after pass the agreed block time.
@@ -251,87 +253,25 @@ First let's config Yoda to use the new chain ID.
 yoda config chain-id $CHAIN_ID_LAOZI
 ```
 
-### Step 2.3: Update Yoda Executor (v2.0.1)
+### Step 2.3: Update Yoda Executor (v2.3.0)
 
-Currently, the latest version for Executor is **v2.0.1**. Follow the instructions on the following pages (select either one of these methods) to update to a new version:
+**IMPORTANT**: There is an update in executor configuration. You can **set up a new executor** by using the instructions on following pages (select either one of these methods):
 
-- [AWS Lambda Function](https://github.com/bandprotocol/data-source-runtime/wiki/Update-Yoda-Executor-on-AWS-Lambda)
-- [Google Cloud Function](https://github.com/bandprotocol/data-source-runtime/wiki/Update-Yoda-Executor-on-Google-Cloud-Function)
+- [AWS Lambda Function Setup](https://github.com/bandprotocol/data-source-runtime/wiki/Setup-Yoda-Runtime-Using-AWS-Lambda)
+- [Google Cloud Function Setup](https://github.com/bandprotocol/data-source-runtime/wiki/Setup-Yoda-Runtime-Using-Google-Cloud-Function)
 
-### Step 2.4: Update service file (Recommended to prevent oracle status down in some rare cases)
+On the other hand, you can **update the executor** with the latest configuration:
+- [AWS Lambda Function Update](https://github.com/bandprotocol/data-source-runtime/wiki/Update-Yoda-Executor-on-AWS-Lambda)
+- [Google Cloud Function Update](https://github.com/bandprotocol/data-source-runtime/wiki/Update-Yoda-Executor-on-Google-Cloud-Function)
 
-**Noted**: Please wait for the chain to start mining the block first to do the following instructions.
+**Note**: This upgrade executor is backward compatible, so you can use this version on all BandChain networks.
 
-1. Add this line into the last line of `[Unit]` section in `bandd.service` that make `yoda` will be started when `bandd` starting a new process.
+
+### Step 2.4: Start Yoda service
+**Note**: Please wait for the chain to start mining the block first to do the following instructions.
+
 ```
-Requires=yoda.service
-```
-
-**OR**
-
-Use this command to update `bandd.service`
-```bash=
-# Write bandd service file to /etc/systemd/system/bandd.service
-export USERNAME=$(whoami)
-sudo -E bash -c 'cat << EOF > /etc/systemd/system/bandd.service
-[Unit]
-Description=BandChain Node Daemon
-After=network-online.target
-Requires=yoda.service
-
-[Service]
-User=$USERNAME
-ExecStart=/home/$USERNAME/go/bin/bandd start
-Restart=always
-RestartSec=3
-LimitNOFILE=4096
-
-[Install]
-WantedBy=multi-user.target
-EOF'
-```
-
-
-2. Add this line at the last line of `[Unit]` section in `yoda.service` that makes `yoda` stop when `bandd` stops.
-```
-PartOf=bandd.service
-```
-and Add `ExecStartPre` on `[Service]` section waiting for `bandd` start syncing and can able to send data to `yoda`
-```
-ExecStartPre=/bin/sleep 10
-```
-
-**OR**
-
-Use this command to update `yoda.service`
-```bash=
-# Write yoda service to /etc/systemd/system/yoda.service
-export USERNAME=$(whoami)
-sudo -E bash -c 'cat << EOF > /etc/systemd/system/yoda.service
-[Unit]
-Description=Yoda Daemon
-After=network-online.target
-PartOf=bandd.service
-
-[Service]
-User=$USERNAME
-ExecStart=/home/$USERNAME/go/bin/yoda run
-Restart=always
-RestartSec=3
-LimitNOFILE=4096
-ExecStartPre=/bin/sleep 10
-
-[Install]
-WantedBy=multi-user.target
-EOF'
-```
-
-3. After editing those files, then run these commands to restart the services.
-
-
-```bash=
-sudo systemctl daemon-reload
-sudo systemctl restart bandd
+sudo systemctl restart yoda
 ```
 
 type `journalctl -u bandd.service -u yoda.service -f` to view both logs in the same console.
@@ -345,11 +285,20 @@ bandd tx oracle activate \
 
 Now, block explorer can be accessed [here](https://cosmoscan.io) to check your validator status.
 
-And that is all about upgrading BandChain node to the new era. Happy staking :).
+
+
+And that is all about upgrading BandChain node to the new era.
 
 ## Appendix A: Recovery Procedures
 
 In case we need to roll back to GuanYu mainnet, please follow these steps.
+
+### Step 0: Setup Environment
+```bash!
+export CHAIN_ID_GUANYU=band-guanyu-mainnet
+
+export PERSISTENT_PEERS_GUANYU="68984b341fbf9809a991c72cfe32fbc87553583c@35.198.219.75:26656,ba227966e96506acd5d0110af3a2d4462d96ad31@34.86.22.219:26656,8a9ef0d45c84a5f0f97764e6f9f7606cdd8e9ff8@35.198.224.241:26656,71341cc638a0a72e72b0409b04a5d02c01057336@34.64.236.244:26656,90f3cf88314a212d1c819c58fd09ff0ccba733cd@104.155.54.168:26656,7915e2215268e9c0028218132e22fffc09e3e265@35.190.145.167:26656"
+```
 
 
 ### Step 1: Stop current node by running the command below
@@ -405,7 +354,6 @@ Tail the log output with `journalctl -u bandd.service -f`. If all goes well, you
 ... bandd: I[..] Executed block                               module=state height=xx validTxs=0 invalidTxs=0
 ... bandd: I[..] Committed state                              module=state height=xx txs=0 appHash=...
 ...
-
 ```
 
 ### Step 6: Re-config & Start Yoda
