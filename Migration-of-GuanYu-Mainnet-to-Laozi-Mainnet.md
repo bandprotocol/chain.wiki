@@ -1,5 +1,3 @@
-# Migration of GuanYu Mainnet to Laozi Mainnet
-
 **IMPORTANCE:** Please make sure your node meet the requirement of RAM **16GB**
 
 This document describes a procedure to upgrade Bandchain from GuanYu to Laozi. We will proceed these steps together at the following time and date
