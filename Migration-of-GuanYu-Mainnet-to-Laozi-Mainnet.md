@@ -1,4 +1,4 @@
-**IMPORTANCE:** Please make sure your node meet the requirement of RAM **16GB**
+**IMPORTANT:** Please make sure your node meet the requirement of RAM **16GB**
 
 This document describes a procedure to upgrade Bandchain from GuanYu to Laozi. We will proceed with these steps together at the following time and date
 
