@@ -1,6 +1,6 @@
 **IMPORTANCE:** Please make sure your node meet the requirement of RAM **16GB**
 
-This document describes a procedure to upgrade Bandchain from GuanYu to Laozi. We will proceed these steps together at the following time and date
+This document describes a procedure to upgrade Bandchain from GuanYu to Laozi. We will proceed with these steps together at the following time and date
 
 
 - Halt time is Thursday, September 23, 2021 9:00:00 AM UTC
@@ -14,7 +14,7 @@ bandd start --halt-time 1632387600
 ## Step 0: Setup Environment
 
 ```bash!
-# GuanYu's halted block will be announced when network reach the halt block
+# GuanYu's halted block will be announced when the network reaches the halt time
 export HALTED_BLOCK=<TBD>
 # Laozi's genesis date
 export GENESIS_DATE=2021-09-23T12:00:00Z
@@ -132,7 +132,7 @@ make install
 Make sure that `bandd` version is the latest Laozi version.
 
 ```bash=
-bandd version --long
+bandd version --long | head -6
 
 
 # name: bandchain
