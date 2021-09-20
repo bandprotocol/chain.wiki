@@ -50,7 +50,7 @@ make install
 Please make sure that `bandd` and `bandcli` is now the latest version.
 
 ```bash=
-bandd version --long
+bandd version --long | head -7
 
 # name: bandchain
 # server_name: bandd
