@@ -134,7 +134,6 @@ Make sure that `bandd` version is the latest Laozi version.
 ```bash=
 bandd version --long | head -6
 
-
 # name: bandchain
 # server_name: bandd
 # version: 2.3.0
