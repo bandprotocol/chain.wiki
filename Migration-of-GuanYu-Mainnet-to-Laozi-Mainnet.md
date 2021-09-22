@@ -207,8 +207,7 @@ bandd keys add ${WALLET_NAME} --recover
 **Note**: Don't forget to remove `halt-time` flag from your `bandd.service` file and then start `bandd` service by this command.
 
 ```bash=
-# Remove --halt-time first
-
+# MAKE SURE YOU HAVE REMOVED `--halt-time`
 sudo systemctl start bandd
 ```
 
