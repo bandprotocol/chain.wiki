@@ -15,7 +15,7 @@ bandd start --halt-time 1632387600
 
 ```bash!
 # GuanYu's halted block will be announced when the network reaches the halt time
-export HALTED_BLOCK=<TBD>
+export HALTED_BLOCK=9429295
 # Laozi's genesis date
 export GENESIS_DATE=2021-09-23T12:00:00Z
 # validator's wallet name for export key and activate oracle
