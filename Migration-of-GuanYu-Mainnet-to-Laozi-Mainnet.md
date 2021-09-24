@@ -61,7 +61,7 @@ bandd version --long | head -7
 # go: go version go1.14.15 linux/amd64
 ```
 
-### Step 1.3: Export genesis file & wallet
+### Step 1.3: Export genesis file
 
 The following information will be included in the genesis file. This might takes a long time (around 2 hours based on IOPS of disk).
 
