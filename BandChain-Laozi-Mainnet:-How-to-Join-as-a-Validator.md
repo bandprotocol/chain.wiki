@@ -124,7 +124,7 @@ Then, check Yoda version that we have compiled. It should be `v2.3.2`.
 
 ```bash=
 yoda version
-# v2.3.
+# v2.3.2
 ```
 
 ### Step 2.2: Configure Yoda
