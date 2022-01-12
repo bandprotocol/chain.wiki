@@ -117,8 +117,8 @@ Based on design, validator need to send a transaction to submit reports based on
 
 Before setting up Yoda, Lambda function executor need to be setup to execute data sources. If this step has not been done yet, please follow the instructions on following pages (select either one of these methods):
 
-- [AWS Lambda Function](https://github.com/bandprotocol/bandchain/wiki/AWS-lambda-executor-setup)
-- [Google Cloud Function](https://github.com/bandprotocol/bandchain/wiki/Google-Cloud-Function-executor-setup)
+- [AWS Lambda Function](https://github.com/bandprotocol/data-source-runtime/wiki/Setup-Yoda-Runtime-Using-AWS-Lambda)
+- [Google Cloud Function](https://github.com/bandprotocol/data-source-runtime/wiki/Setup-Yoda-Runtime-Using-Google-Cloud-Function)
 
 Then, check Yoda version that we have compiled. It should be `v2.3.2`.
 
