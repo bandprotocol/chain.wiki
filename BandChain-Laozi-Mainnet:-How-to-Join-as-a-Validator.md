@@ -108,6 +108,9 @@ WantedBy=multi-user.target
 EOF'
 ```
 
+### Extra: Sync from chain snapshot
+- You can download daily chain snapshot from https://quicksync.io/networks/band.html and sync from that point instead sync from start.
+
 
 ## Step 2: Setup Yoda
 
