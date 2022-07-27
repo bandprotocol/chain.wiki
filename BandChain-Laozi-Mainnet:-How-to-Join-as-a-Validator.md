@@ -52,10 +52,10 @@ Go binary should be at `/usr/local/go/bin` and any executable compiled by `go in
 ### Step 1.2: Clone & Install Bandchain Laozi
 
 ```bash=
-# Clone Bandchain Laozi version v2.3.2
+# Clone Bandchain Laozi version v2.3.3
 git clone https://github.com/bandprotocol/chain
 cd chain
-git checkout v2.3.2
+git checkout v2.3.3
 
 # Install binaries to $GOPATH/bin
 make install
@@ -123,11 +123,11 @@ Before setting up Yoda, Lambda function executor need to be setup to execute dat
 - [AWS Lambda Function](https://github.com/bandprotocol/data-source-runtime/wiki/Setup-Yoda-Runtime-Using-AWS-Lambda)
 - [Google Cloud Function](https://github.com/bandprotocol/data-source-runtime/wiki/Setup-Yoda-Runtime-Using-Google-Cloud-Function)
 
-Then, check Yoda version that we have compiled. It should be `v2.3.2`.
+Then, check Yoda version that we have compiled. It should be `v2.3.3`.
 
 ```bash=
 yoda version
-# v2.3.2
+# v2.3.3
 ```
 
 ### Step 2.2: Configure Yoda
